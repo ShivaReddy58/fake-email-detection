@@ -1,0 +1,54 @@
+MONGODB_URI Setup Guide
+=======================
+
+QUESTION: How to add MongoDB URL in the folders/app?
+
+ANSWER: Follow these steps:
+
+1. GET YOUR MONGODB URI
+   - Go to https://www.mongodb.com/cloud/atlas (free tier available)
+   - Create an account or login
+   - Create a new project and cluster
+   - Click "Connect" → "Connect your application"
+   - Copy the connection string (looks like: mongodb+srv://username:password@cluster.mongodb.net/dbname)
+
+2. ADD TO YOUR v0 PROJECT (RECOMMENDED)
+   - In the v0 app: Click Settings (top right) → Vars
+   - Add environment variable:
+     Key: MONGODB_URI
+     Value: [paste your connection string]
+   - Add another one:
+     Key: JWT_SECRET
+     Value: [any random string, e.g., "your-secret-key-12345"]
+   - Click Save
+
+3. THAT'S IT!
+   The app will now use MongoDB instead of in-memory storage.
+   Your data will persist even after refresh.
+
+CURRENT STATUS:
+- App works WITHOUT MongoDB (uses in-memory storage)
+- Data is saved during your session only
+- To make data permanent, add the MONGODB_URI above
+
+CONNECTION STRING FORMAT:
+mongodb+srv://username:password@cluster.mongodb.net/mailguard
+
+Replace:
+- username: your MongoDB username
+- password: your MongoDB password
+- cluster: your cluster name
+- mailguard: database name (will be created automatically)
+
+WHAT HAPPENS WHEN YOU CONNECT:
+✓ User registrations stored permanently
+✓ Email analyses saved to your database
+✓ Login data persisted across sessions
+✓ Dashboard shows all your historical data
+✓ Zero data loss on app restart
+
+NOT WORKING?
+- Check if MONGODB_URI is set in Settings → Vars
+- Verify MongoDB connection string is correct
+- Check MongoDB Atlas allows connection from your IP
+- See debug console for error messages

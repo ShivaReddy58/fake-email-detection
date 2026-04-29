@@ -1,0 +1,59 @@
+MAILGUARD APP - CURRENT STATUS
+===============================
+
+WORKING NOW (No MongoDB needed):
+---------------------------------
+✓ Registration - Create account with email/password/name
+✓ Login - Sign in with your credentials
+✓ Email Analysis - Analyze single emails for phishing/spam
+✓ Batch Analysis - Analyze multiple emails at once
+✓ URL Detection - Extract and analyze links in emails
+✓ Dashboard (Protected) - View your analysis history
+✓ Authentication - JWT tokens, secure sessions
+✓ User isolation - See only YOUR analyses
+
+STORAGE MODE:
+--------------
+Currently: IN-MEMORY (testing mode)
+- Data persists during your session
+- Data lost when app restarts
+- Perfect for testing the app
+
+TO ENABLE PERMANENT STORAGE:
+-----------------------------
+Add MongoDB connection string to .env.local file
+
+Steps:
+1. Read SETUP_MONGODB.txt in this folder (detailed guide)
+2. Create free MongoDB Atlas account (2 minutes)
+3. Get connection string
+4. Add to .env.local: MONGODB_URI=your-connection-string
+5. Restart app
+6. Now all data persists permanently!
+
+FILE LOCATIONS
+---------------
+Project Root:
+├── .env.local              ← Add MONGODB_URI here
+├── SETUP_MONGODB.txt       ← How to set up MongoDB
+├── MONGODB_INSTRUCTIONS.txt ← Alternative guide
+├── COMPLETE_FIX_GUIDE.txt  ← Technical details
+└── app/
+    ├── api/
+    │   └── auth/          ← Registration/Login endpoints
+    ├── dashboard/         ← Protected dashboard
+    ├── signup/            ← Signup page
+    ├── login/             ← Login page
+    └── page.tsx           ← Home page
+lib/
+├── models/
+│   └── user.ts            ← User & Analysis models
+│                             (Has MongoDB + fallback)
+└── link-analyzer.ts       ← Email analysis engine
+
+WHAT'S NEXT
+-----------
+1. Test the app without MongoDB (works now!)
+2. Follow SETUP_MONGODB.txt to add MongoDB
+3. All features work the same, just with permanent storage
+4. Optional: Customize colors/branding in app/globals.css

@@ -1,0 +1,62 @@
+HOW TO ADD MONGODB TO YOUR MAILGUARD APP
+==========================================
+
+STEP 1: Create a MongoDB Atlas Account
+--------------------------------------
+1. Go to https://www.mongodb.com/cloud/atlas
+2. Click "Sign Up" (it's free!)
+3. Create an account with your email
+4. Create a new project called "mailguard"
+5. Click "Create" on a Shared Cluster (free tier)
+6. Wait for cluster to be created (takes 2-3 minutes)
+
+STEP 2: Create a Database User
+-------------------------------
+1. In MongoDB Atlas, go to "Database Access" (left sidebar)
+2. Click "Add New Database User"
+3. Set Username: mailguard
+4. Set Password: (create a strong password - copy it!)
+5. Click "Add User"
+
+STEP 3: Get Your Connection String
+-----------------------------------
+1. Go to "Database" (left sidebar) → "Connect"
+2. Click "Connect" button
+3. Choose "Drivers" option
+4. Select Node.js driver
+5. Copy the connection string (it looks like: mongodb+srv://username:password@cluster.mongodb.net/mailguard?retryWrites=true&w=majority)
+
+STEP 4: Add to Your Project Folder
+-----------------------------------
+1. Open the .env.local file in your project folder
+2. Find the line: MONGODB_URI=
+3. Paste your connection string:
+   MONGODB_URI=mongodb+srv://mailguard:your-password@cluster0.mongodb.net/mailguard?retryWrites=true&w=majority
+4. Replace "your-password" with the password you created in Step 2
+5. Save the file
+
+STEP 5: Test the Connection
+---------------------------
+1. The app will automatically detect the MongoDB URI
+2. Registration and login will now save to MongoDB
+3. All user data and email analyses will be persistent
+
+TROUBLESHOOTING
+---------------
+- If still showing "using in-memory storage", make sure:
+  * .env.local file is in the root project folder
+  * MONGODB_URI has your correct credentials
+  * MongoDB cluster is running (check MongoDB Atlas console)
+  * You've saved the .env.local file
+
+- Connection fails? Check:
+  * Is your IP address whitelisted in MongoDB Atlas?
+  * (Go to Network Access → Add IP Address → Add Current IP)
+  * Is password correct? (check for special characters)
+
+NOTES
+-----
+- App works WITHOUT MongoDB (uses in-memory storage)
+- Data is lost when app restarts without MongoDB
+- With MongoDB: All data persists permanently
+- Free tier: 512MB storage, unlimited connections

@@ -1,0 +1,67 @@
+CRITICAL SECURITY FIXES APPLIED
+===============================
+
+1. DASHBOARD AUTHENTICATION FIX
+   - File: /app/dashboard/page.tsx
+   - Added useAuth() hook to check authentication
+   - Redirects unauthenticated users to /login
+   - Shows loading spinner while checking auth
+   - Displays error message if auth fails
+   - Dashboard is now completely protected behind login
+
+2. DATA ISOLATION FIX
+   - File: /hooks/use-analysis-history.tsx (NEW)
+   - Created proper hook that fetches data per user using JWT token
+   - Adds Authorization header with Bearer token to API requests
+   - API validates token and returns only that user's analyses
+   - No global data sharing - each user sees only their own data
+   - Confidence values properly handled as 0-100 range
+
+3. CONFIDENCE BUG FIX
+   - File: /app/dashboard/page.tsx
+   - Fixed confidence distribution calculation
+   - Changed from treating values as decimals (0-1) to percentages (0-100)
+   - High: 80-100 (was >= 0.8)
+   - Medium: 50-80 (was >= 0.5 && < 0.8)
+   - Low: 0-50 (was < 0.5)
+   - Average confidence no longer multiplied by 100
+
+4. ANALYSIS SAVING WITH USER ISOLATION
+   - File: /components/mail-analyzer.tsx
+   - Updated to use useAuth() hook
+   - Added saveAnalysisToDb() function
+   - Only saves analyses if user is authenticated
+   - Includes JWT token in Authorization header
+   - Single and batch analyses both save per-user
+   - Falls back gracefully if user not authenticated
+
+SECURITY IMPROVEMENTS
+=====================
+✓ Dashboard requires login
+✓ User data isolation via JWT token validation
+✓ Analyses stored with userId in MongoDB
+✓ API endpoints verify Bearer token
+✓ All analyses filtered by authenticated user's ID
+✓ No unauthorized data access possible
+
+TESTING CHECKLIST
+=================
+1. Try accessing /dashboard without login → should redirect to /login
+2. Login with test account → dashboard should load
+3. Analyze email → should save to your user record only
+4. Log in as different user → should see different analyses
+5. Check MongoDB → each analysis has userId field
+6. Verify confidence display shows 0-100 range correctly
+
+FILES MODIFIED
+==============
+1. /app/dashboard/page.tsx - Added auth protection & fixed confidence bug
+2. /components/mail-analyzer.tsx - Added analysis saving with JWT
+3. /hooks/use-analysis-history.tsx - NEW: Created auth-aware history hook
+
+API ENDPOINTS USED
+==================
+GET /api/analysis/history (requires Bearer token)
+POST /api/analysis/save (requires Bearer token)
+
+All three critical security issues are now FIXED!
